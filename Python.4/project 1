@@ -1,0 +1,76 @@
+
+employees = []
+
+def add_employee():
+    name = input("Enter employee name: ")
+    age = int(input("Enter employee age: "))
+    role = input("Enter employee role: ")
+    salary = float(input("Enter employee salary: "))
+    employee = {
+        "name": name,
+        "age": age,
+        "role": role,
+        "salary": salary
+    }
+    employees.append(employee)
+    print(f"\nEmployee {name} added successfully!\n")
+
+def update_employee():
+    name = input("Enter the name of the employee to update: ")
+    for emp in employees:
+        if emp["name"].lower() == name.lower():
+            print("Employee found. Enter new details:")
+            emp["name"] = input(f"New name (current: {emp['name']}): ") or emp["name"]
+            emp["age"] = int(input(f"New age (current: {emp['age']}): ") or emp["age"])
+            emp["role"] = input(f"New role (current: {emp['role']}): ") or emp["role"]
+            emp["salary"] = float(input(f"New salary (current: {emp['salary']}): ") or emp["salary"])
+            print(f"\nEmployee {emp['name']} updated successfully!\n")
+            return
+    print("Employee not found!\n")
+
+def delete_employee():
+    name = input("Enter the name of the employee to delete: ")
+    for emp in employees:
+        if emp["name"].lower() == name.lower():
+            employees.remove(emp)
+            print(f"\nEmployee {name} deleted successfully!\n")
+            return
+    print("Employee not found!\n")
+
+# Function to display all employees
+def display_employees():
+    if not employees:
+        print("No employees to display.\n")
+        return
+    print("\nAll Employees:")
+    print("-" * 50)
+    for i, emp in enumerate(employees, start=1):
+        print(f"{i}. Name: {emp['name']}, Age: {emp['age']}, Role: {emp['role']}, Salary: ${emp['salary']}")
+    print("-" * 50 + "\n")
+
+# Main menu function
+def menu():
+    while True:
+        print("=== Employee Management System ===")
+        print("1. Add Employee")
+        print("2. Update Employee")
+        print("3. Delete Employee")
+        print("4. Display All Employees")
+        print("5. Exit")
+        choice = input("Enter your choice (1-5): ")
+
+        if choice == "1":
+            add_employee()
+        elif choice == "2":
+            update_employee()
+        elif choice == "3":
+            delete_employee()
+        elif choice == "4":
+            display_employees()
+        elif choice == "5":
+            print("Exiting the system. Goodbye!")
+            break
+        else:
+            print("Invalid choice! Please enter a number between 1 and 5.\n")
+
+menu()

@@ -1,0 +1,90 @@
+
+accounts = {}
+
+def create_account():
+    name = input("Enter account holder name: ").strip()
+    if name in accounts:
+        print("Account already exists!\n")
+    else:
+        while True:
+            try:
+                balance = float(input("Enter initial balance: "))
+                if balance < 0:
+                    print("Balance cannot be negative. Try again.")
+                    continue
+                break
+            except ValueError:
+                print("Invalid input! Enter a valid number.")
+        accounts[name] = balance
+        print(f"Account for {name} created successfully with balance ${balance:.2f}!\n")
+
+def deposit():
+    name = input("Enter account holder name: ").strip()
+    if name in accounts:
+        while True:
+            try:
+                amount = float(input("Enter deposit amount: "))
+                if amount <= 0:
+                    print("Deposit must be greater than 0. Try again.")
+                    continue
+                break
+            except ValueError:
+                print("Invalid input! Enter a valid number.")
+        accounts[name] += amount
+        print(f"${amount:.2f} deposited successfully. New balance: ${accounts[name]:.2f}\n")
+    else:
+        print("Account not found!\n")
+
+def withdraw():
+    name = input("Enter account holder name: ").strip()
+    if name in accounts:
+        while True:
+            try:
+                amount = float(input("Enter withdrawal amount: "))
+                if amount <= 0:
+                    print("Amount must be greater than 0. Try again.")
+                    continue
+                if amount > accounts[name]:
+                    print("Insufficient balance! Try a smaller amount.")
+                    continue
+                break
+            except ValueError:
+                print("Invalid input! Enter a valid number.")
+        accounts[name] -= amount
+        print(f"${amount:.2f} withdrawn successfully. Remaining balance: ${accounts[name]:.2f}\n")
+    else:
+        print("Account not found!\n")
+
+def check_balance():
+    name = input("Enter account holder name: ").strip()
+    if name in accounts:
+        print(f"Account balance for {name}: ${accounts[name]:.2f}\n")
+    else:
+        print("Account not found!\n")
+
+def menu():
+    while True:
+        print("=== Bank Account System ===")
+        print("1. Create Account")
+        print("2. Deposit Money")
+        print("3. Withdraw Money")
+        print("4. Check Balance")
+        print("5. Exit")
+        choice = input("Enter your choice (1-5): ")
+
+        if choice == "1":
+            create_account()
+        elif choice == "2":
+            deposit()
+        elif choice == "3":
+            withdraw()
+        elif choice == "4":
+            check_balance()
+        elif choice == "5":
+            print("Exiting Bank Account System. Goodbye!")
+            break
+        else:
+            print("Invalid choice! Please enter 1-5.\n")
+
+# Run the program
+menu()

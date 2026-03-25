@@ -1,0 +1,65 @@
+
+candidates = {}
+
+def add_candidates():
+    print("Enter candidate names (type 'done' when finished):")
+    while True:
+        name = input("Candidate name: ").strip()
+        if name.lower() == 'done':
+            break
+        if name in candidates:
+            print(f"{name} is already added.\n")
+        else:
+            candidates[name] = 0
+            print(f"{name} added successfully.\n")
+
+def cast_vote():
+    if not candidates:
+        print("No candidates available. Add candidates first.\n")
+        return
+    print("\nCandidates:")
+    for candidate in candidates:
+        print(f"- {candidate}")
+    vote = input("Enter the candidate you want to vote for: ").strip()
+    if vote in candidates:
+        candidates[vote] += 1
+        print(f"Vote casted for {vote}!\n")
+    else:
+        print("Invalid candidate! Vote not counted.\n")
+
+def display_winner():
+    if not candidates:
+        print("No candidates available.\n")
+        return
+    max_votes = max(candidates.values())
+    winners = [name for name, votes in candidates.items() if votes == max_votes]
+    print("\n=== Voting Results ===")
+    for name, votes in candidates.items():
+        print(f"{name}: {votes} votes")
+    if len(winners) == 1:
+        print(f"\nWinner: {winners[0]} with {max_votes} votes!\n")
+    else:
+        print(f"\nIt's a tie between: {', '.join(winners)} with {max_votes} votes each!\n")
+
+def menu():
+    while True:
+        print("=== Voting System Menu ===")
+        print("1. Add Candidates")
+        print("2. Cast Vote")
+        print("3. Display Winner")
+        print("4. Exit")
+        choice = input("Enter your choice (1-4): ")
+
+        if choice == "1":
+            add_candidates()
+        elif choice == "2":
+            cast_vote()
+        elif choice == "3":
+            display_winner()
+        elif choice == "4":
+            print("Exiting Voting System. Goodbye!")
+            break
+        else:
+            print("Invalid choice! Please enter 1-4.\n")
+
+menu()

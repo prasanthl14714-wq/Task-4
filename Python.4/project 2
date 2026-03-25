@@ -1,0 +1,58 @@
+
+def calculate_grade(avg):
+    if avg >= 90:
+        return "A+"
+    elif avg >= 80:
+        return "A"
+    elif avg >= 70:
+        return "B"
+    elif avg >= 60:
+        return "C"
+    elif avg >= 50:
+        return "D"
+    else:
+        return "F"
+
+def create_report_card():
+    student = {}
+    student["name"] = input("Enter student name: ")
+    
+    subjects = ["Math", "Science", "English"]
+    total = 0
+    
+    for subject in subjects:
+        while True:
+            try:
+                marks = float(input(f"Enter marks for {subject}: "))
+                if 0 <= marks <= 100:
+                    student[subject] = marks
+                    total += marks
+                    break
+                else:
+                    print("Marks must be between 0 and 100. Try again.")
+            except ValueError:
+                print("Invalid input! Enter a number.")
+    
+    student["total"] = total
+    student["average"] = total / len(subjects)
+    student["grade"] = calculate_grade(student["average"])
+    
+    print("\n=== Student Report Card ===")
+    print(f"Name    : {student['name']}")
+    print(f"Math    : {student['Math']}")
+    print(f"Science : {student['Science']}")
+    print(f"English : {student['English']}")
+    print(f"Total   : {student['total']}")
+    print(f"Average : {student['average']:.2f}")
+    print(f"Grade   : {student['grade']}")
+    print("===========================\n")
+
+def main():
+    while True:
+        create_report_card()
+        cont = input("Do you want to enter another student? (y/n): ").lower()
+        if cont != 'y':
+            print("Exiting Report Card System. Goodbye!")
+            break
+
+main()

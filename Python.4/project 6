@@ -1,0 +1,26 @@
+
+def string_formatter():
+    # Input from user
+    name = input("Enter your name: ").strip()
+    product = input("Enter product name: ").strip()
+    
+    # Basic formatted sentence
+    print(f"\nHello {name}, thank you for purchasing {product}!\n")
+    
+    # Padded outputs
+    print("=== Padded Outputs ===")
+    
+    # Left padding (width 20)
+    print("Left Padded  : " + f"{product:<20}")
+    
+    # Right padding (width 20)
+    print("Right Padded : " + f"{product:>20}")
+    
+    # Center padding (width 20)
+    print("Center Padded: " + f"{product:^20}")
+    
+    # Custom fill character for center
+    print("Center with *: " + f"{product:*^20}")
+    
+# Run the tool
+string_formatter()

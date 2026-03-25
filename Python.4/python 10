@@ -1,0 +1,27 @@
+
+def number_utility():
+    while True:
+        try:
+            num = int(input("Enter a number: "))
+            break
+        except ValueError:
+            print("Invalid input! Please enter an integer.")
+
+    print("\n=== Number Conversions & Formatting ===")
+    
+    # Binary
+    print(f"Binary       : {bin(num)[2:]}")
+    
+    # Octal
+    print(f"Octal        : {oct(num)[2:]}")
+    
+    # Hexadecimal
+    print(f"Hexadecimal  : {hex(num)[2:].upper()}")
+    
+    # Large number formatting with commas
+    print(f"With commas  : {num:,}")
+    
+    # Scientific notation
+    print(f"Scientific   : {num:.2e}")
+    
+number_utility()
